@@ -94,7 +94,7 @@ Details: [DATA_SOURCES.md](DATA_SOURCES.md).
 ## Run it locally
 
 ```sh
-git clone https://github.com/QuantaBoy/DrainAge
+git clone https://github.com/Mubeenunnisa/NowCasting-Drainage
 cd DrainAge
 pip install -r requirements.txt
 python app/main.py          # http://localhost:8000
