@@ -133,45 +133,64 @@ These results measure the percentage of recorded flood locations predicted as we
 
 ---
 
+
 ## ⚙️ 06. System Architecture
 
-DRAIN OUT integrates rainfall forecasting, hydrological modelling, terrain analysis and drainage simulation into one pipeline.
+DRAIN OUT integrates AI-based rainfall forecasting, hydrological modelling, terrain analysis and drainage simulation into a unified flood prediction pipeline.
 
-```text
-       RAINFALL INPUT
-  ┌─────────────────────────────┐
-  │ ConvLSTM Nowcast (AI)        │
-  │ Open-Meteo / OpenWeather    │
-  └──────────────┬──────────────┘
-                 │
-                 ▼
-       SCS-CN RUNOFF MODEL
-                 │
-                 ▼
-  ┌─────────────────────────────┐
-  │     COUPLED FLOOD MODEL     │
-  │                             │
-  │  2D Surface Zones (DEM)     │
-  │             ◄──►            │
-  │  1D Drainage Graph          │
-  │  (Manning Capacity)         │
-  │             │               │
-  │  Manhole Surcharge          │
-  └──────────────┬──────────────┘
-                 │
-                 ▼
-       STREET-LEVEL FLOOD
-          PREDICTION
-       Every 5 Minutes
-           0–3 Hours
-                 │
-       ┌─────────┼─────────┐
-       ▼         ▼         ▼
-    ALERTS    WHAT-IF    STREETS
-                 │
-                 ▼
-        FLOOD-SAFE ROUTING
-          (A* / Dijkstra)
+```mermaid
+flowchart TD
+    A["🌧️ RAINFALL INPUT<br/>ConvLSTM Nowcast (Ensemble of 5)<br/>Open-Meteo / OpenWeather"]
+
+    B["SCS-CN RUNOFF MODEL"]
+
+    subgraph C["COUPLED FLOOD SIMULATION"]
+        direction LR
+        D["2D SURFACE MODEL<br/>DEM · 30 m Terrain"]
+        E["1D DRAINAGE NETWORK<br/>Manning Drain Capacity"]
+        D <-->|Water Exchange| E
+        E --> F["MANHOLE SURCHARGE"]
+    end
+
+    G["STREET-LEVEL FLOOD PREDICTION<br/>Water Depth in cm<br/>Every 5 Minutes · 0–3 Hours"]
+
+    subgraph H["DASHBOARD OUTPUTS"]
+        direction LR
+        I["🚨 ALERTS<br/>Flood Warnings"]
+        J["🌧️ WHAT-IF<br/>Storm Simulation"]
+        K["🛣️ STREETS<br/>Depth Timeline"]
+    end
+
+    L["🧭 FLOOD-SAFE ROUTING<br/>A* / Dijkstra"]
+
+    A --> B
+    B --> C
+    C --> G
+    G --> I
+    G --> J
+    G --> K
+    G --> L
+
+    classDef input fill:#292524,stroke:#f97316,color:#ffffff,stroke-width:2px
+    classDef process fill:#27272a,stroke:#a1a1aa,color:#ffffff
+    classDef output fill:#292524,stroke:#22c55e,color:#ffffff,stroke-width:2px
+    classDef route fill:#292524,stroke:#eab308,color:#ffffff,stroke-width:2px
+
+    class A input
+    class B,D,E,F,G process
+    class I,J,K output
+    class L route
+```
+
+### What improves?
+
+1. **Better visual balance:** Uses the available width instead of leaving large empty spaces.
+2. **Clear model integration:** Shows the 2D surface model and 1D drainage network exchanging water.
+3. **Separate outputs:** Alerts, What-if and Streets appear as three distinct modules.
+4. **Routing visibility:** Flood-safe routing is shown as a separate output.
+5. **Professional appearance:** Different colours distinguish input, processing, outputs and routing.
+
+**My recommendation:** Use this Mermaid version instead of the ASCII diagram. It will look much cleaner in your GitHub README while preserving your actual architecture and workflow.
 ```
 
 ### Technology Stack
