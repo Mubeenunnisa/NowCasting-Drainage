@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Resources · Chennai Flood Nowcast{% endblock %}
+{% block shell %}page{% endblock %}
+
+{% block content %}
+    <!-- ── Ward maps first: the surveyed drain network, ward by ward ── -->
+    <section class="wm-hero" aria-labelledby="wm-title">
+        <div class="wm-collage" id="wm-collage" aria-hidden="true"></div>
+        <h1 class="wm-giant" id="wm-title">Ward Maps</h1>
+        <form class="wm-bar" id="wm-search-form" role="search">
+            <p class="wm-bar-title">Every ward, drain by drain</p>
+            <label class="wm-search">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="wm-search" type="search" placeholder="Search ward number or zone"
+                       aria-label="Search wards" autocomplete="off">
+            </label>
+            <button type="submit" class="wm-search-go">Search</button>
+        </form>
+    </section>
+
+    <section class="wm-shop" aria-label="Ward catalogue">
+        <aside class="wm-side" aria-label="Filter wards">
+            <h2>Zone</h2>
+            <ul class="wm-zones" id="wm-zones"></ul>
+            <h2>Show</h2>
+            <label class="wm-check"><input type="checkbox" id="wm-map-only" checked> With a base map</label>
+            <h2>Sort by</h2>
+            <select id="wm-sort" aria-label="Sort wards">
+                <option value="number">Ward number</option>
+                <option value="drains">Most drains</option>
+                <option value="poor">Most in poor condition</option>
+                <option value="capacity">Largest drain capacity</option>
+            </select>
+        </aside>
+
+        <div class="wm-main">
+            <div class="wm-count" id="wm-count" aria-live="polite">Loading wards…</div>
+            <div class="wm-grid" id="wm-grid"></div>
+            <nav class="wm-pages" id="wm-pages" aria-label="Pages"></nav>
+        </div>
+    </section>
+
+    <section class="wm-picks" aria-labelledby="wm-picks-title">
+        <div class="wm-picks-head">
+            <h2 id="wm-picks-title">Wards needing attention</h2>
+            <div class="wm-arrows">
+                <button type="button" id="wm-prev" aria-label="Previous">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+                <button type="button" id="wm-next" aria-label="Next">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+        </div>
+        <p class="wm-picks-lead">The wards whose surveyed drains are most often in poor condition: silted, broken or
+           blocked. The first places to clean before the monsoon.</p>
+        <div class="wm-rail" id="wm-rail"></div>
+    </section>
+
+    <section class="wm-band" aria-label="The ward survey">
+        <div>
+            <h2>Drawn manhole by manhole.<br>Read by machine.</h2>
+            <a class="wm-band-link" href="#cat-title">See every dataset ↓</a>
+        </div>
+        <dl class="wm-band-stats" id="wm-band-stats">
+            <div><dt>Ward sheets</dt><dd>92</dd></div>
+            <div><dt>Manholes read</dt><dd>7,951</dd></div>
+            <div><dt>Drains drawn</dt><dd>12,566</dd></div>
+            <div><dt>Surveyed</dt><dd>Dec 2020</dd></div>
+        </dl>
+    </section>
+
+    <dialog class="wm-dialog" id="wm-dialog" aria-labelledby="wm-d-title">
+        <button type="button" class="wm-d-close" id="wm-d-close" aria-label="Close">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <div class="wm-d-body" id="wm-d-body"></div>
+    </dialog>
+
+    <!-- ── Then every dataset behind the forecast ── -->
+    <section class="rs-hero">
+        <p class="rs-eyebrow">Datasets</p>
+        <h2 class="rs-hero-title">Every dataset behind the forecast, and what we did with it</h2>
+        <p class="rs-lead">The flood model runs only on real, named data. Each dataset below was gathered
+           from its source, cleaned or digitised, checked against a second independent source, and then
+           put to one job in the model. Whether each file is on this server is checked live.</p>
+        <dl class="rs-stats" id="rs-stats" aria-live="polite">
+            <div><dt>Datasets on this server</dt><dd id="st-found">–</dd></div>
+            <div><dt>Data gathered</dt><dd id="st-size">–</dd></div>
+            <div><dt>Live data services</dt><dd id="st-services">–</dd></div>
+            <div><dt>Real flood places matched</dt><dd id="st-check">–</dd></div>
+        </dl>
+    </section>
+
+    <section class="rs-flow" aria-labelledby="flow-title">
+        <h2 id="flow-title" class="rs-h2">From raw data to forecast</h2>
+        <ol class="rs-steps">
+            <li><span class="rs-step-no">1</span><h3>Gathered</h3>
+                <p>Government surveys, 92 scanned ward maps, satellite terrain, OpenStreetMap and the
+                   city's flood record: 16 datasets and 5 live services.</p></li>
+            <li><span class="rs-step-no">2</span><h3>Digitised and cleaned</h3>
+                <p>Ward maps read by OCR, drains joined into one network, the terrain corrected to surveyed
+                   road levels, bridges and false "lakes" removed.</p></li>
+            <li><span class="rs-step-no">3</span><h3>Cross-checked</h3>
+                <p>Every layer tested against a second, independent source; where two disagree, the
+                   disagreement is reported, not hidden.</p></li>
+            <li><span class="rs-step-no">4</span><h3>Used in the model</h3>
+                <p>Each dataset has one job: where water runs, what the drains carry, which streets flood,
+                   and how the forecast compares with past floods.</p></li>
+        </ol>
+    </section>
+
+    <section class="rs-flow dem-map" aria-labelledby="dem-title">
+        <h2 id="dem-title" class="rs-h2">How the terrain is mapped</h2>
+        <p class="rs-lead">Water runs downhill, so the forecast is only as good as its ground heights. The city
+           is a 30 m grid of heights from the GEDTM30 terrain model, corrected to surveyed manhole levels.
+           Its height datum was checked against 1,644 supplied elevation points, shown below.</p>
+        <div class="dem-grid">
+            <figure class="dem-figure">
+                <img src="/data-collection/elevation.png" alt="Shaded ground-height map of Chennai, low ground in blue, high ground in brown" loading="lazy">
+                <figcaption><span class="dem-scale" aria-hidden="true"></span>
+                    <span>Low ground (blue) to high ground (brown), metres above sea level</span></figcaption>
+            </figure>
+            <div class="dem-side">
+                <dl class="dem-stats" id="dem-stats">
+                    <div><dt>Points supplied</dt><dd>–</dd></div>
+                    <div><dt>Inside the city grid</dt><dd>–</dd></div>
+                    <div><dt>Steady offset</dt><dd>–</dd></div>
+                </dl>
+                <p class="dem-note" id="dem-note"></p>
+                <div class="dem-table-wrap">
+                    <table class="dem-table" id="dem-table">
+                        <thead><tr><th>Latitude</th><th>Longitude</th><th>Check point (m)</th><th>Terrain model (m)</th><th>Offset (m)</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <a class="rs-ghost dem-download" href="/data-collection/dem-points.csv" download>Download all 1,644 points (CSV)</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="rs-catalogue" aria-labelledby="cat-title">
+        <div class="rs-cat-head">
+            <h2 id="cat-title" class="rs-h2">Dataset catalogue</h2>
+            <div class="rs-cat-tools">
+                <input id="ds-search" type="search" placeholder="Search datasets" aria-label="Search datasets"
+                       autocomplete="off">
+                <button type="button" id="ds-expand" class="rs-ghost">Open all</button>
+            </div>
+        </div>
+        <div class="rs-chips" id="ds-chips" role="tablist" aria-label="Dataset categories"></div>
+        <div class="rs-list" id="ds-list" aria-live="polite"></div>
+    </section>
+
+    <section class="rs-limits" aria-labelledby="lim-title">
+        <h2 id="lim-title" class="rs-h2">What is still uncertain</h2>
+        <ul>
+            <li><b>Exact depth.</b> Where and when streets flood matches the record well; exact centimetres
+                only loosely, because the terrain is 30 m and the recorded depths state no unit.</li>
+            <li><b>Rivers and tide.</b> The 2015 floods were worsened by the Chembarambakkam release and the
+                rivers overtopping, which this rain-and-drains model does not simulate.</li>
+            <li><b>Drain sizes outside the 92 ward maps</b> come from the city survey, which records almost
+                every section as square; 798 drains with no size take the typical measured one.</li>
+            <li><b>A constant 2.87 m</b> between the ward maps' levels and the terrain is unexplained and not
+                applied; it does not change where water runs.</li>
+        </ul>
+    </section>
+
+    <footer class="wm-foot">
+        <div class="wm-foot-cols">
+            <div><h3>Explore</h3><a href="/">Flood dashboard</a><a href="/technology">Technology</a>
+                <a href="#wm-title">Ward maps</a><a href="#cat-title">Datasets</a></div>
+            <div><h3>Sources</h3>
+                <a href="https://data.opencity.in/dataset/chennai-stormwater-drain-swd-maps" target="_blank" rel="noopener">GCC drain survey</a>
+                <a href="https://portal.opentopography.org/datasets" target="_blank" rel="noopener">OpenTopography</a>
+                <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a>
+                <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
+        </div>
+        <p class="wm-foot-note">Ward base maps: Greater Chennai Corporation / SECON-JBA storm water drain survey,
+           December 2020. Map data © OpenStreetMap contributors.</p>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', path='js/datasets.js') }}?v={{ asset_v }}"></script>
+    <script src="{{ url_for('static', path='js/resources.js') }}?v={{ asset_v }}"></script>
+{% endblock %}

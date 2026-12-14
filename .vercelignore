@@ -1,0 +1,62 @@
+# Version control
+.git
+.gitignore
+.github
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+
+# Testing and development files
+tests/
+pytest.ini
+requirements-dev.txt
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation
+docs/
+implementation_plan.md
+DATA_SOURCES.md
+
+# Large static PDF maps (214 MB) that exceed serverless function limits
+Ward/
+
+# Local certs and offline OCR caches
+certs/
+.ward_ocr/
+.osm_buildings/
+
+# The flood model's inputs: too big for a Vercel function with its libraries. The
+# model runs on GitHub Actions instead (app/snapshot.py).
+Historical Flood/
+app/data/*.tif
+app/data/dem/
+app/data/*.geojson
+app/data/cache/
+web/
+scripts/
+.github/
