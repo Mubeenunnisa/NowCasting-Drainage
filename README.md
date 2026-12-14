@@ -3,7 +3,7 @@
 **SIH 2025 · Problem Statement SIH26085 · Team Tech Sprints**
 
 > ### 🔴 Live prototype: **https://street-level-flood-forecasting.vercel.app**
-> 💻 Code: this repository, **https://github.com/QuantaBoy/DrainAge**
+> 💻 Code: this repository, **https://github.com/Mubeenunnisa/NowCasting-Drainage**
 >
 > The link in our submitted PPT points to an earlier build.
 > **Please use the live prototype above: it is the latest, complete version.**
