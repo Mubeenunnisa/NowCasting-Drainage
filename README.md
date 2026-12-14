@@ -1,3 +1,4 @@
+
 # 🌧️ DRAIN OUT
 ### Street-Level Urban Flood Nowcasting System for Chennai
 
@@ -68,21 +69,27 @@ For every street, the dashboard displays:
 ## 🚀 03. Key Innovations
 
 ### 1. Street-by-Street Flood Prediction
+
 Unlike traditional ward-level warnings, DRAIN OUT predicts water depth in centimetres for individual street stretches, every 5 minutes, over the next 3 hours.
 
 ### 2. Integrated Rainfall, Terrain and Drainage Model
+
 Combines SCS curve-number runoff, a 30 m terrain model, Manning drain capacity and manhole surcharge into one coupled simulation.
 
 ### 3. Digitising Chennai's Drainage Infrastructure
+
 Transforms 92 scanned GCC ward sheets into a working drainage network containing 7,951 manholes and 12,566 drains, integrated with the city's 10,257-drain survey.
 
 ### 4. Terrain Corrected to the Street
+
 The satellite DEM is checked against 1,644 surveyed points. Rivers and canals are incorporated so that they can carry water through the model.
 
 ### 5. Drain Condition Simulation
+
 Evaluates how blocked or poorly maintained drains affect flooding by simulating full, half, quarter and zero drainage capacity.
 
 ### 6. Flood-Safe Navigation
+
 Provides flood-aware routing for any trip through an open API that navigation applications and emergency services can call.
 
 ---
@@ -94,6 +101,7 @@ Provides flood-aware routing for any trip through an open API that navigation ap
 Five models were trained on hourly ERA5 rainfall data from September–December 2005–2025.
 
 **Dataset details:**
+
 - Spatial coverage: 7 × 7 grid over Chennai and the sea.
 - Resolution: 0.25°.
 - Input: Previous 6 hours of rainfall.
@@ -131,46 +139,56 @@ These results measure the percentage of recorded flood locations predicted as we
 
 ---
 
-
 ## ⚙️ 06. System Architecture
 
 DRAIN OUT integrates AI-based rainfall forecasting, hydrological modelling, terrain analysis and drainage simulation into a unified flood prediction pipeline.
 
 ```mermaid
 flowchart TD
+
     A["🌧️ RAINFALL INPUT<br/>ConvLSTM Nowcast (Ensemble of 5)<br/>Open-Meteo / OpenWeather"]
 
     B["SCS-CN RUNOFF MODEL"]
 
     subgraph C["COUPLED FLOOD SIMULATION"]
         direction LR
+
         D["2D SURFACE MODEL<br/>DEM · 30 m Terrain"]
+
         E["1D DRAINAGE NETWORK<br/>Manning Drain Capacity"]
+
+        F["MANHOLE SURCHARGE"]
+
         D <-->|Water Exchange| E
-        E --> F["MANHOLE SURCHARGE"]
+        E --> F
     end
 
     G["STREET-LEVEL FLOOD PREDICTION<br/>Water Depth in cm<br/>Every 5 Minutes · 0–3 Hours"]
 
     subgraph H["DASHBOARD OUTPUTS"]
         direction LR
+
         I["🚨 ALERTS<br/>Flood Warnings"]
+
         J["🌧️ WHAT-IF<br/>Storm Simulation"]
+
         K["🛣️ STREETS<br/>Depth Timeline"]
     end
 
     L["🧭 FLOOD-SAFE ROUTING<br/>A* / Dijkstra"]
 
     A --> B
-    B --> C
-    C --> G
+    B --> D
+    D --> G
+    F --> G
+
     G --> I
     G --> J
     G --> K
     G --> L
 
     classDef input fill:#292524,stroke:#f97316,color:#ffffff,stroke-width:2px
-    classDef process fill:#27272a,stroke:#a1a1aa,color:#ffffff
+    classDef process fill:#27272a,stroke:#a1a1aa,color:#ffffff,stroke-width:1.5px
     classDef output fill:#292524,stroke:#22c55e,color:#ffffff,stroke-width:2px
     classDef route fill:#292524,stroke:#eab308,color:#ffffff,stroke-width:2px
 
@@ -178,17 +196,9 @@ flowchart TD
     class B,D,E,F,G process
     class I,J,K output
     class L route
-```
 
-### What improves?
-
-1. **Better visual balance:** Uses the available width instead of leaving large empty spaces.
-2. **Clear model integration:** Shows the 2D surface model and 1D drainage network exchanging water.
-3. **Separate outputs:** Alerts, What-if and Streets appear as three distinct modules.
-4. **Routing visibility:** Flood-safe routing is shown as a separate output.
-5. **Professional appearance:** Different colours distinguish input, processing, outputs and routing.
-
-**My recommendation:** Use this Mermaid version instead of the ASCII diagram. It will look much cleaner in your GitHub README while preserving your actual architecture and workflow.
+    style C fill:#18181b,stroke:#f97316,stroke-width:2px
+    style H fill:#18181b,stroke:#22c55e,stroke-width:2px
 ```
 
 ### Technology Stack
@@ -309,6 +319,7 @@ pytest -m city
 ```
 
 **Test coverage includes:**
+
 - Mathematical and hydrological formulas.
 - Synthetic terrain scenarios.
 - Web application layer.
@@ -339,5 +350,5 @@ Experience street-level flood prediction and flood-safe navigation through our l
   <br/>
   Predict. Prepare. Navigate Safely.
   <br/><br/>
-  <i>Developed by Team Tech Sprints | SIH 2025 | SIH26085</i>
+  <i>Developed by Team Tech Sprints</i>
 </p>
