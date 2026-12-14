@@ -139,67 +139,43 @@ These results measure the percentage of recorded flood locations predicted as we
 
 ---
 
+
 ## ⚙️ 06. System Architecture
 
-DRAIN OUT integrates AI-based rainfall forecasting, hydrological modelling, terrain analysis and drainage simulation into a unified flood prediction pipeline.
+DRAIN OUT combines AI rainfall forecasting, runoff modelling, terrain and drainage simulation to predict street-level flooding.
 
 ```mermaid
 flowchart TD
-
-    A["🌧️ RAINFALL INPUT<br/>ConvLSTM Nowcast (Ensemble of 5)<br/>Open-Meteo / OpenWeather"]
-
-    B["SCS-CN RUNOFF MODEL"]
-
-    subgraph C["COUPLED FLOOD SIMULATION"]
+    A["🌧️ Rainfall Forecast<br/>ConvLSTM · Open-Meteo · OpenWeather"]
+    B["SCS-CN Runoff Model"]
+    C["🌊 Coupled Flood Simulation<br/>Terrain · Drainage · Manhole Surcharge"]
+    D["Street-Level Flood Prediction<br/>Depth · Timing · 0–3 Hours"]
+    
+    subgraph E["Dashboard Outputs"]
         direction LR
-
-        D["2D SURFACE MODEL<br/>DEM · 30 m Terrain"]
-
-        E["1D DRAINAGE NETWORK<br/>Manning Drain Capacity"]
-
-        F["MANHOLE SURCHARGE"]
-
-        D <-->|Water Exchange| E
-        E --> F
+        F["🚨 Alerts"]
+        G["🌧️ What-if"]
+        H["🛣️ Streets"]
+        I["🧭 Safe Routes<br/>A* / Dijkstra"]
     end
 
-    G["STREET-LEVEL FLOOD PREDICTION<br/>Water Depth in cm<br/>Every 5 Minutes · 0–3 Hours"]
-
-    subgraph H["DASHBOARD OUTPUTS"]
-        direction LR
-
-        I["🚨 ALERTS<br/>Flood Warnings"]
-
-        J["🌧️ WHAT-IF<br/>Storm Simulation"]
-
-        K["🛣️ STREETS<br/>Depth Timeline"]
-    end
-
-    L["🧭 FLOOD-SAFE ROUTING<br/>A* / Dijkstra"]
-
-    A --> B
-    B --> D
+    A --> B --> C --> D
+    D --> F
     D --> G
-    F --> G
+    D --> H
+    D --> I
 
-    G --> I
-    G --> J
-    G --> K
-    G --> L
-
-    classDef input fill:#292524,stroke:#f97316,color:#ffffff,stroke-width:2px
-    classDef process fill:#27272a,stroke:#a1a1aa,color:#ffffff,stroke-width:1.5px
-    classDef output fill:#292524,stroke:#22c55e,color:#ffffff,stroke-width:2px
-    classDef route fill:#292524,stroke:#eab308,color:#ffffff,stroke-width:2px
-
-    class A input
-    class B,D,E,F,G process
-    class I,J,K output
-    class L route
-
-    style C fill:#18181b,stroke:#f97316,stroke-width:2px
-    style H fill:#18181b,stroke:#22c55e,stroke-width:2px
+    style A fill:#292524,stroke:#f97316,color:#fff
+    style B fill:#27272a,stroke:#a1a1aa,color:#fff
+    style C fill:#27272a,stroke:#a1a1aa,color:#fff
+    style D fill:#292524,stroke:#22c55e,color:#fff
+    style E fill:#18181b,stroke:#22c55e,color:#fff
+    style F fill:#292524,stroke:#22c55e,color:#fff
+    style G fill:#292524,stroke:#22c55e,color:#fff
+    style H fill:#292524,stroke:#22c55e,color:#fff
+    style I fill:#292524,stroke:#eab308,color:#fff
 ```
+
 
 ### Technology Stack
 
