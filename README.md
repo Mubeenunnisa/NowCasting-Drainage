@@ -1,8 +1,6 @@
 # 🌧️ DRAIN OUT
 ### Street-Level Urban Flood Nowcasting System for Chennai
 
-**SIH 2025 · Problem Statement SIH26085 · Team Tech Sprints**
-
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Live%20Prototype-success?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Forecast-0--3%20Hours-orange?style=for-the-badge" />
